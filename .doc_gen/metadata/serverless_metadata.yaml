@@ -866,7 +866,7 @@ serverless_MSK_Lambda:
 serverless_DynamoDB_Lambda_batch_processor:
   title: Process &DDB; Stream records with &LAM; Powertools Batch Processor
   title_abbrev: Process &DDB; Stream records with &LAM; Powertools Batch Processor
-  synopsis: implement a Lambda function that processes DynamoDB Stream records using the AWS Lambda Powertools Batch Processor utility to handle partial failures gracefully and prevent Lambda from retrying the entire batch when only some records fail.
+  synopsis: implement a Lambda function that processes DynamoDB Stream records using the &AWS; Lambda Powertools Batch Processor utility to handle partial failures gracefully and prevent Lambda from retrying the entire batch when only some records fail.
   category: Serverless examples
   languages:
     JavaScript:
