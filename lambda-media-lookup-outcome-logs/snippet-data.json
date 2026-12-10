@@ -1,0 +1,46 @@
+{
+  "title": "Log media API outcomes in Lambda without logging the payload",
+  "description": "Classify a media lookup response and emit only its status, outcome, and Lambda invocation ID.",
+  "type": "Integration",
+  "services": [
+    "lambda"
+  ],
+  "tags": [
+    "logging"
+  ],
+  "languages": [
+    "py"
+  ],
+  "introBox": {
+    "headline": "How it works",
+    "text": [
+      "A Lambda step that receives a media lookup result should leave enough information to debug failures without writing full responses to CloudWatch. Full responses can include media URLs, request headers, and post titles. This snippet writes one JSON log line with the invocation ID, upstream status, and a fixed outcome.",
+      "Use this after the lookup step, with the decoded response object as the Lambda event. The handler distinguishes a successful result with media, a successful but empty result, an upstream failure, and an invalid response. This uses the response envelope documented in the [EasyDown common API reference](https://easydown.org/docs/en/api/common). I maintain EasyDown. The snippet uses only synthetic events and can be tried without invoking the API.",
+      "Copy the handler and test into the same folder, then run `python3 check_snippet.py`. The test compares every logged field under six inputs, including a fixture with a media URL and headers. For Lambda with plain-text logging, each JSON string is one log line. The returned outcome is a classification. The caller decides whether to retry, alert, or stop."
+    ]
+  },
+  "gitHub": {
+    "template": {
+      "repoURL": "https://github.com/aws-samples/serverless-snippets/tree/main/lambda-media-lookup-outcome-logs"
+    }
+  },
+  "snippets": [
+    {
+      "title": "Classify and log the response in a Python Lambda handler",
+      "snippetPath": "lambda_function.py",
+      "language": "py"
+    },
+    {
+      "title": "Run the handler locally using synthetic responses",
+      "snippetPath": "check_snippet.py",
+      "language": "py"
+    }
+  ],
+  "authors": [
+    {
+      "headline": "Presented by Zhang Bo",
+      "name": "Zhang Bo",
+      "bio": "Full-stack developer and EasyDown maintainer."
+    }
+  ]
+}
